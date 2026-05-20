@@ -1,0 +1,851 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MonCSQ — Ton parcours d'immigration, enfin clair</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --bleu: #0A3D6B;
+    --bleu-clair: #1A6DB5;
+    --accent: #E8462A;
+    --feuille: #C8E6C9;
+    --blanc: #F8F5F0;
+    --texte: #1A1A1A;
+    --gris: #6B6B6B;
+    --gris-clair: #E8E5E0;
+    --fond: #F8F5F0;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--fond);
+    color: var(--texte);
+    overflow-x: hidden;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 1rem 2.5rem;
+    background: rgba(248,245,240,0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--gris-clair);
+  }
+
+  .logo {
+    font-family: 'Syne', sans-serif;
+    font-weight: 800; font-size: 1.3rem;
+    color: var(--bleu);
+    letter-spacing: -0.02em;
+  }
+
+  .logo span { color: var(--accent); }
+
+  nav a {
+    font-size: 0.9rem; color: var(--gris);
+    text-decoration: none; font-weight: 400;
+    transition: color .2s;
+  }
+  nav a:hover { color: var(--bleu); }
+
+  .nav-cta {
+    background: var(--bleu); color: #fff !important;
+    padding: 0.5rem 1.25rem; border-radius: 6px;
+    font-weight: 500 !important;
+    transition: background .2s !important;
+  }
+  .nav-cta:hover { background: var(--bleu-clair) !important; }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    padding: 8rem 2.5rem 4rem;
+    gap: 4rem;
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+
+  .hero-badge {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: #E3F0FB; color: var(--bleu-clair);
+    padding: 0.4rem 1rem; border-radius: 99px;
+    font-size: 0.8rem; font-weight: 500;
+    margin-bottom: 1.5rem;
+    animation: fadeUp 0.6s ease both;
+  }
+
+  .hero-badge::before {
+    content: ''; width: 6px; height: 6px;
+    border-radius: 50%; background: var(--bleu-clair);
+    animation: pulse 2s ease-in-out infinite;
+  }
+
+  @keyframes pulse {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.5; transform: scale(0.8); }
+  }
+
+  h1 {
+    font-family: 'Syne', sans-serif;
+    font-weight: 800;
+    font-size: clamp(2.2rem, 4vw, 3.5rem);
+    line-height: 1.1;
+    letter-spacing: -0.03em;
+    color: var(--bleu);
+    animation: fadeUp 0.7s 0.1s ease both;
+  }
+
+  h1 .accent { color: var(--accent); }
+
+  .hero-sub {
+    font-size: 1.05rem; color: var(--gris);
+    line-height: 1.7; margin: 1.5rem 0 2.5rem;
+    font-weight: 300;
+    animation: fadeUp 0.7s 0.2s ease both;
+  }
+
+  .hero-actions {
+    display: flex; gap: 1rem; flex-wrap: wrap;
+    animation: fadeUp 0.7s 0.3s ease both;
+  }
+
+  .btn-primary {
+    background: var(--accent); color: #fff;
+    padding: 0.9rem 2rem; border-radius: 8px;
+    font-size: 0.95rem; font-weight: 500;
+    text-decoration: none; border: none; cursor: pointer;
+    transition: transform .2s, box-shadow .2s;
+    box-shadow: 0 4px 20px rgba(232,70,42,0.3);
+  }
+  .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 8px 28px rgba(232,70,42,0.4); }
+
+  .btn-secondary {
+    background: transparent; color: var(--bleu);
+    padding: 0.9rem 2rem; border-radius: 8px;
+    font-size: 0.95rem; font-weight: 500;
+    text-decoration: none; border: 2px solid var(--bleu);
+    cursor: pointer; transition: background .2s, color .2s;
+  }
+  .btn-secondary:hover { background: var(--bleu); color: #fff; }
+
+  /* STATS HERO */
+  .hero-stats {
+    display: grid; grid-template-columns: repeat(3, 1fr);
+    gap: 1rem; margin-top: 3rem;
+    animation: fadeUp 0.7s 0.4s ease both;
+  }
+
+  .stat-item {
+    background: #fff;
+    border: 1px solid var(--gris-clair);
+    border-radius: 12px; padding: 1rem;
+    text-align: center;
+  }
+
+  .stat-num {
+    font-family: 'Syne', sans-serif;
+    font-weight: 800; font-size: 1.8rem;
+    color: var(--bleu); display: block;
+  }
+
+  .stat-label { font-size: 0.75rem; color: var(--gris); }
+
+  /* VISUEL HERO DROITE */
+  .hero-visual {
+    position: relative;
+    animation: fadeIn 1s 0.3s ease both;
+  }
+
+  .card-mockup {
+    background: #fff;
+    border: 1px solid var(--gris-clair);
+    border-radius: 20px;
+    padding: 1.5rem;
+    box-shadow: 0 20px 60px rgba(10,61,107,0.1);
+  }
+
+  .card-header {
+    display: flex; align-items: center; gap: 10px;
+    margin-bottom: 1.2rem;
+  }
+
+  .avatar {
+    width: 40px; height: 40px; border-radius: 50%;
+    background: linear-gradient(135deg, var(--bleu-clair), var(--bleu));
+    display: flex; align-items: center; justify-content: center;
+    color: #fff; font-weight: 700; font-size: 0.9rem;
+  }
+
+  .card-header-text p { font-size: 0.85rem; font-weight: 500; }
+  .card-header-text span { font-size: 0.75rem; color: var(--gris); }
+
+  .progress-section { margin-bottom: 1rem; }
+  .prog-label { display: flex; justify-content: space-between; font-size: 0.8rem; margin-bottom: 0.4rem; }
+  .prog-label span:last-child { color: var(--bleu-clair); font-weight: 500; }
+  .prog-bar { height: 6px; background: var(--gris-clair); border-radius: 99px; overflow: hidden; }
+  .prog-fill { height: 100%; border-radius: 99px; background: linear-gradient(90deg, var(--bleu-clair), var(--bleu)); }
+
+  .steps-list { list-style: none; }
+  .steps-list li {
+    display: flex; align-items: center; gap: 10px;
+    font-size: 0.82rem; padding: 0.5rem 0;
+    border-bottom: 1px solid var(--gris-clair);
+  }
+  .steps-list li:last-child { border-bottom: none; }
+
+  .step-dot {
+    width: 22px; height: 22px; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 0.65rem; font-weight: 700; flex-shrink: 0;
+  }
+  .step-dot.done { background: #E8F5E9; color: #2E7D32; }
+  .step-dot.current { background: #E3F0FB; color: var(--bleu-clair); }
+  .step-dot.pending { background: var(--gris-clair); color: var(--gris); }
+
+  .floating-notif {
+    position: absolute; bottom: -20px; right: -20px;
+    background: #fff; border: 1px solid var(--gris-clair);
+    border-radius: 12px; padding: 0.8rem 1rem;
+    box-shadow: 0 8px 30px rgba(0,0,0,0.08);
+    display: flex; align-items: center; gap: 8px;
+    font-size: 0.8rem; max-width: 200px;
+    animation: float 4s ease-in-out infinite;
+  }
+
+  .floating-notif .notif-icon { font-size: 1.2rem; }
+
+  @keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-8px); }
+  }
+
+  /* PROBLÈMES */
+  .section { padding: 6rem 2.5rem; max-width: 1200px; margin: 0 auto; }
+
+  .section-label {
+    font-size: 0.8rem; font-weight: 600; letter-spacing: 0.1em;
+    text-transform: uppercase; color: var(--accent);
+    margin-bottom: 0.75rem;
+  }
+
+  h2 {
+    font-family: 'Syne', sans-serif;
+    font-weight: 700; font-size: clamp(1.8rem, 3vw, 2.5rem);
+    letter-spacing: -0.02em; color: var(--bleu);
+    line-height: 1.2; margin-bottom: 1rem;
+  }
+
+  .section-sub { font-size: 1rem; color: var(--gris); line-height: 1.7; max-width: 540px; margin-bottom: 3rem; }
+
+  .pain-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 1.5rem;
+  }
+
+  .pain-card {
+    background: #fff; border: 1px solid var(--gris-clair);
+    border-radius: 16px; padding: 1.5rem;
+    transition: transform .2s, box-shadow .2s;
+  }
+  .pain-card:hover { transform: translateY(-4px); box-shadow: 0 12px 40px rgba(10,61,107,0.08); }
+
+  .pain-icon {
+    width: 44px; height: 44px; border-radius: 12px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.3rem; margin-bottom: 1rem;
+  }
+
+  .pain-card h3 { font-family: 'Syne', sans-serif; font-size: 1rem; font-weight: 700; margin-bottom: 0.5rem; color: var(--bleu); }
+  .pain-card p { font-size: 0.875rem; color: var(--gris); line-height: 1.6; }
+
+  /* FORMULAIRE */
+  .form-section {
+    background: var(--bleu);
+    padding: 6rem 2.5rem;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .form-section::before {
+    content: '';
+    position: absolute; top: -100px; right: -100px;
+    width: 400px; height: 400px;
+    border-radius: 50%;
+    background: rgba(26,109,181,0.3);
+    pointer-events: none;
+  }
+
+  .form-inner {
+    max-width: 800px; margin: 0 auto;
+    position: relative; z-index: 1;
+  }
+
+  .form-section .section-label { color: #90CAF9; }
+  .form-section h2 { color: #fff; }
+  .form-section .section-sub { color: rgba(255,255,255,0.7); }
+
+  .form-card {
+    background: #fff;
+    border-radius: 20px;
+    padding: 2.5rem;
+    box-shadow: 0 30px 80px rgba(0,0,0,0.2);
+  }
+
+  .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.25rem; }
+
+  .form-group { display: flex; flex-direction: column; gap: 0.4rem; }
+  .form-group.full { grid-column: 1 / -1; }
+
+  label {
+    font-size: 0.82rem; font-weight: 500; color: var(--texte);
+    letter-spacing: 0.01em;
+  }
+
+  input, select, textarea {
+    width: 100%; padding: 0.75rem 1rem;
+    border: 1.5px solid var(--gris-clair);
+    border-radius: 8px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.9rem; color: var(--texte);
+    background: var(--fond);
+    transition: border-color .2s, box-shadow .2s;
+    appearance: none;
+  }
+
+  input:focus, select:focus, textarea:focus {
+    outline: none;
+    border-color: var(--bleu-clair);
+    box-shadow: 0 0 0 3px rgba(26,109,181,0.12);
+    background: #fff;
+  }
+
+  textarea { resize: vertical; min-height: 90px; }
+
+  .radio-group { display: flex; gap: 0.75rem; flex-wrap: wrap; }
+
+  .radio-option {
+    flex: 1; min-width: 120px;
+    border: 1.5px solid var(--gris-clair);
+    border-radius: 8px; padding: 0.7rem 1rem;
+    cursor: pointer; text-align: center;
+    font-size: 0.85rem; color: var(--gris);
+    transition: all .2s; user-select: none;
+    background: var(--fond);
+  }
+
+  .radio-option input { display: none; }
+
+  .radio-option:has(input:checked) {
+    border-color: var(--bleu-clair);
+    background: #E3F0FB;
+    color: var(--bleu);
+    font-weight: 500;
+  }
+
+  .form-submit {
+    margin-top: 1.75rem; text-align: center;
+  }
+
+  .btn-submit {
+    background: var(--accent); color: #fff;
+    padding: 1rem 3rem; border-radius: 8px;
+    font-size: 1rem; font-weight: 500;
+    border: none; cursor: pointer;
+    transition: transform .2s, box-shadow .2s;
+    box-shadow: 0 4px 20px rgba(232,70,42,0.35);
+    width: 100%;
+  }
+  .btn-submit:hover { transform: translateY(-2px); box-shadow: 0 8px 30px rgba(232,70,42,0.45); }
+
+  .form-note {
+    font-size: 0.78rem; color: var(--gris);
+    margin-top: 0.75rem; text-align: center;
+  }
+
+  /* SUCCESS */
+  .success-msg {
+    display: none; text-align: center; padding: 2rem;
+  }
+  .success-msg .big-check {
+    font-size: 3rem; margin-bottom: 1rem;
+  }
+  .success-msg h3 { font-family: 'Syne', sans-serif; font-size: 1.5rem; color: var(--bleu); margin-bottom: 0.5rem; }
+  .success-msg p { color: var(--gris); font-size: 0.9rem; }
+
+  /* POURQUOI */
+  .why-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: center; }
+  .why-list { list-style: none; display: flex; flex-direction: column; gap: 1.25rem; }
+  .why-item { display: flex; gap: 1rem; align-items: flex-start; }
+  .why-num {
+    font-family: 'Syne', sans-serif; font-weight: 800; font-size: 2rem;
+    color: var(--gris-clair); line-height: 1; flex-shrink: 0; width: 40px;
+  }
+  .why-item h4 { font-family: 'Syne', sans-serif; font-size: 0.95rem; font-weight: 700; margin-bottom: 0.25rem; color: var(--bleu); }
+  .why-item p { font-size: 0.85rem; color: var(--gris); line-height: 1.6; }
+
+  .quote-card {
+    background: #fff; border: 1px solid var(--gris-clair);
+    border-radius: 20px; padding: 2rem;
+    box-shadow: 0 10px 40px rgba(10,61,107,0.06);
+  }
+
+  .quote-text {
+    font-size: 1.05rem; color: var(--texte);
+    line-height: 1.7; font-style: italic;
+    margin-bottom: 1.25rem;
+  }
+
+  .quote-author { display: flex; align-items: center; gap: 10px; }
+  .quote-avatar {
+    width: 38px; height: 38px; border-radius: 50%;
+    background: linear-gradient(135deg, #E8462A, #C0392B);
+    display: flex; align-items: center; justify-content: center;
+    color: #fff; font-weight: 700; font-size: 0.85rem;
+  }
+  .quote-name { font-size: 0.85rem; font-weight: 500; }
+  .quote-detail { font-size: 0.75rem; color: var(--gris); }
+
+  /* FOOTER */
+  footer {
+    background: var(--bleu); color: rgba(255,255,255,0.6);
+    text-align: center; padding: 2rem;
+    font-size: 0.82rem;
+  }
+  footer strong { color: #fff; }
+
+  /* ANIMATIONS */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+
+  /* DIVIDER */
+  .divider {
+    width: 100%;
+    background: var(--gris-clair);
+    height: 1px;
+  }
+
+  /* RESPONSIVE */
+  @media (max-width: 768px) {
+    .hero { grid-template-columns: 1fr; padding: 7rem 1.5rem 3rem; gap: 2.5rem; }
+    .hero-visual { display: none; }
+    .hero-stats { grid-template-columns: repeat(3, 1fr); gap: 0.6rem; }
+    .stat-num { font-size: 1.3rem; }
+    .why-grid { grid-template-columns: 1fr; gap: 2rem; }
+    .form-grid { grid-template-columns: 1fr; }
+    .form-group.full { grid-column: 1; }
+    nav { padding: 1rem 1.5rem; }
+    .section { padding: 4rem 1.5rem; }
+    .form-section { padding: 4rem 1.5rem; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="logo">Mon<span>CSQ</span></div>
+  <div style="display:flex;gap:1.5rem;align-items:center">
+    <a href="#problemes">Le problème</a>
+    <a href="#formulaire" class="nav-cta">Rejoindre →</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section style="background: var(--fond);">
+  <div class="hero">
+    <div class="hero-left">
+      <div class="hero-badge">🍁 Fait par un immigrant, pour les immigrants</div>
+      <h1>Ton parcours<br>CSQ, enfin <span class="accent">clair.</span></h1>
+      <p class="hero-sub">
+        Fini les rumeurs sur les forums, les délais introuvables et l'angoisse de ne pas savoir où tu en es. MonCSQ te donne une vision claire de ton parcours, basée sur des données réelles de gens comme toi.
+      </p>
+      <div class="hero-actions">
+        <a href="#formulaire" class="btn-primary">Rejoindre la communauté →</a>
+        <a href="#problemes" class="btn-secondary">Voir comment ça marche</a>
+      </div>
+      <div class="hero-stats">
+        <div class="stat-item">
+          <span class="stat-num">18+</span>
+          <span class="stat-label">mois d'attente moy.</span>
+        </div>
+        <div class="stat-item">
+          <span class="stat-num">0</span>
+          <span class="stat-label">outil clair existant</span>
+        </div>
+        <div class="stat-item">
+          <span class="stat-num">100%</span>
+          <span class="stat-label">vécu de l'intérieur</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="hero-visual">
+      <div class="card-mockup">
+        <div class="card-header">
+          <div class="avatar">AK</div>
+          <div class="card-header-text">
+            <p>Amir K. — Programme régulier</p>
+            <span>Déposé le 14 mars 2024</span>
+          </div>
+        </div>
+        <div class="progress-section">
+          <div class="prog-label">
+            <span>Avancement du dossier</span>
+            <span>Étape 2 / 5</span>
+          </div>
+          <div class="prog-bar"><div class="prog-fill" style="width: 38%"></div></div>
+        </div>
+        <ul class="steps-list">
+          <li>
+            <div class="step-dot done">✓</div>
+            Dépôt de la demande
+          </li>
+          <li>
+            <div class="step-dot done">✓</div>
+            Accusé de réception MIDI
+          </li>
+          <li>
+            <div class="step-dot current">→</div>
+            <span><strong>En attente de sélection</strong> · ~14 mois restants</span>
+          </li>
+          <li>
+            <div class="step-dot pending">4</div>
+            Entrevue (si applicable)
+          </li>
+          <li>
+            <div class="step-dot pending">5</div>
+            Décision CSQ
+          </li>
+        </ul>
+      </div>
+      <div class="floating-notif">
+        <span class="notif-icon">💬</span>
+        <span>12 personnes avec ton profil ont eu leur CSQ ce mois-ci</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- PROBLÈMES -->
+<section class="section" id="problemes">
+  <div class="section-label">Le problème réel</div>
+  <h2>Ce que personne ne te dit<br>quand tu arrives au Québec</h2>
+  <p class="section-sub">L'immigration, c'est une série d'attentes sans visibilité. On t'explique le processus, mais pas ce qui se passe vraiment.</p>
+
+  <div class="pain-grid">
+    <div class="pain-card">
+      <div class="pain-icon" style="background:#FEF3F2;">⏳</div>
+      <h3>L'attente sans repères</h3>
+      <p>Les délais officiels du MIDI sont vagues. Tu ne sais pas si ton dossier avance, si tu es dans la norme, ni quand attendre une réponse.</p>
+    </div>
+    <div class="pain-card">
+      <div class="pain-icon" style="background:#EFF8FF;">🌐</div>
+      <h3>L'information éparpillée</h3>
+      <p>Forums Facebook, Reddit, groupes WhatsApp — tout le monde a un avis différent. Démêler le vrai du faux te prend des heures chaque semaine.</p>
+    </div>
+    <div class="pain-card">
+      <div class="pain-icon" style="background:#F0FDF4;">👨‍👩‍👧</div>
+      <h3>La famille séparée</h3>
+      <p>Le visa visiteur pour faire venir ta famille est une autre bataille. Les refus sans explications claires et les délais imprévisibles pèsent lourd.</p>
+    </div>
+    <div class="pain-card">
+      <div class="pain-icon" style="background:#FFFBEB;">💸</div>
+      <h3>Le coût de l'ignorance</h3>
+      <p>Erreur dans le dossier, délai manqué, mauvais programme — une information manquée peut coûter des mois de retard ou des centaines de dollars.</p>
+    </div>
+    <div class="pain-card">
+      <div class="pain-icon" style="background:#F5F3FF;">🤷</div>
+      <h3>"Et maintenant je fais quoi ?"</h3>
+      <p>Après chaque étape franchie, personne ne te dit clairement quelle est la suivante. Tu dois tout découvrir seul, souvent trop tard.</p>
+    </div>
+    <div class="pain-card">
+      <div class="pain-icon" style="background:#FFF1F2;">😰</div>
+      <h3>L'angoisse permanente</h3>
+      <p>Ne pas savoir crée une charge mentale constante. C'est difficile de construire ta vie ici quand ton statut est incertain et opaque.</p>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- POURQUOI -->
+<section class="section">
+  <div class="why-grid">
+    <div>
+      <div class="section-label">Notre approche</div>
+      <h2>Données réelles.<br>Communauté réelle.</h2>
+      <p class="section-sub">MonCSQ n'est pas un autre site gouvernemental. C'est un outil construit par quelqu'un qui vit le même parcours que toi.</p>
+
+      <ul class="why-list">
+        <li class="why-item">
+          <span class="why-num">01</span>
+          <div>
+            <h4>Délais basés sur des cas réels</h4>
+            <p>On collecte les données anonymisées de centaines de dossiers pour te donner une estimation honnête et à jour.</p>
+          </div>
+        </li>
+        <li class="why-item">
+          <span class="why-num">02</span>
+          <div>
+            <h4>Suivi personnalisé selon ton profil</h4>
+            <p>Programme régulier, travailleur qualifié, étudiant — chaque parcours est différent. Ton suivi l'est aussi.</p>
+          </div>
+        </li>
+        <li class="why-item">
+          <span class="why-num">03</span>
+          <div>
+            <h4>Prochaines étapes toujours claires</h4>
+            <p>À chaque étape franchie, tu sais exactement quoi préparer ensuite, avec des délais et des documents précis.</p>
+          </div>
+        </li>
+        <li class="why-item">
+          <span class="why-num">04</span>
+          <div>
+            <h4>Communauté de pairs vérifiés</h4>
+            <p>Pas de rumeurs. Des gens dans le même programme que toi, avec des expériences documentées et vérifiées.</p>
+          </div>
+        </li>
+      </ul>
+    </div>
+
+    <div>
+      <div class="quote-card">
+        <p class="quote-text">"J'ai passé 6 mois à chercher des informations sur le visa visiteur pour ma femme. Personne ne donnait les mêmes réponses. J'aurais voulu avoir un endroit centralisé avec des vrais cas comme le mien."</p>
+        <div class="quote-author">
+          <div class="quote-avatar">K.M</div>
+          <div>
+            <div class="quote-name">K. M. — Développeur</div>
+            <div class="quote-detail">Arrivé en 2022 · En attente CSQ Programme régulier</div>
+          </div>
+        </div>
+      </div>
+
+      <div style="margin-top:1.5rem; background:#fff; border:1px solid var(--gris-clair); border-radius:16px; padding:1.5rem;">
+        <div style="font-size:0.8rem;font-weight:600;letter-spacing:0.05em;text-transform:uppercase;color:var(--gris);margin-bottom:1rem;">Ce qu'on construit ensemble</div>
+        <div style="display:flex;flex-direction:column;gap:0.75rem;">
+          <div style="display:flex;align-items:center;gap:10px;font-size:0.875rem;">
+            <span style="color:#2E7D32;font-weight:700;">✓</span> Tracker de dossier CSQ personnalisé
+          </div>
+          <div style="display:flex;align-items:center;gap:10px;font-size:0.875rem;">
+            <span style="color:#2E7D32;font-weight:700;">✓</span> Délais réels par programme et ville
+          </div>
+          <div style="display:flex;align-items:center;gap:10px;font-size:0.875rem;">
+            <span style="color:#2E7D32;font-weight:700;">✓</span> Guide visa visiteur famille
+          </div>
+          <div style="display:flex;align-items:center;gap:10px;font-size:0.875rem;">
+            <span style="color:#2E7D32;font-weight:700;">✓</span> Alertes sur les changements MIDI
+          </div>
+          <div style="display:flex;align-items:center;gap:10px;font-size:0.875rem;">
+            <span style="color:var(--gris);">○</span> <span style="color:var(--gris);">Mise en relation consultants vérifiés (bientôt)</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FORMULAIRE -->
+<section class="form-section" id="formulaire">
+  <div class="form-inner">
+    <div class="section-label">Rejoindre la communauté</div>
+    <h2 style="margin-bottom:0.75rem">Tu es la ressource<br>la plus précieuse.</h2>
+    <p class="section-sub">Ton expérience aide les suivants. Partage ton parcours et rejoins les premiers utilisateurs qui construisent MonCSQ avec nous.</p>
+
+    <div class="form-card">
+      <div id="form-content">
+        <h3 style="font-family:'Syne',sans-serif;font-size:1.1rem;font-weight:700;margin-bottom:1.5rem;color:var(--bleu);">Partage ton parcours · 3 minutes</h3>
+
+        <form id="main-form" onsubmit="handleSubmit(event)">
+          <div class="form-grid">
+
+            <div class="form-group">
+              <label for="prenom">Prénom</label>
+              <input type="text" id="prenom" placeholder="Ton prénom" required>
+            </div>
+
+            <div class="form-group">
+              <label for="email">Courriel</label>
+              <input type="email" id="email" placeholder="ton@email.com" required>
+            </div>
+
+            <div class="form-group full">
+              <label>Programme d'immigration</label>
+              <div class="radio-group">
+                <label class="radio-option"><input type="radio" name="programme" value="Programme régulier des travailleurs qualifiés"> Programme régulier</label>
+                <label class="radio-option"><input type="radio" name="programme" value="PEQ"> PEQ</label>
+                <label class="radio-option"><input type="radio" name="programme" value="Entrepreneur"> Entrepreneur</label>
+                <label class="radio-option"><input type="radio" name="programme" value="Autre"> Autre</label>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="date-depot">Date de dépôt de la demande</label>
+              <input type="month" id="date-depot" required>
+            </div>
+
+            <div class="form-group">
+              <label for="etape">Étape actuelle</label>
+              <select id="etape" required>
+                <option value="">Choisir une étape...</option>
+                <option>En attente de sélection (pré-sélection)</option>
+                <option>Dossier en traitement MIDI</option>
+                <option>En attente d'entrevue</option>
+                <option>CSQ obtenu — en attente RP</option>
+                <option>Résidence permanente obtenue</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="ville">Ville de résidence au Québec</label>
+              <select id="ville">
+                <option value="">Choisir une ville...</option>
+                <option>Montréal</option>
+                <option>Québec</option>
+                <option>Laval</option>
+                <option>Gatineau</option>
+                <option>Sherbrooke</option>
+                <option>Longueuil</option>
+                <option>Autre</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="pays">Pays d'origine</label>
+              <input type="text" id="pays" placeholder="Ex: Maroc, Algérie, Sénégal...">
+            </div>
+
+            <div class="form-group full">
+              <label>As-tu fait une demande de visa visiteur pour ta famille ?</label>
+              <div class="radio-group">
+                <label class="radio-option"><input type="radio" name="visa" value="Oui, approuvé"> Oui, approuvé ✓</label>
+                <label class="radio-option"><input type="radio" name="visa" value="Oui, en attente"> Oui, en attente</label>
+                <label class="radio-option"><input type="radio" name="visa" value="Oui, refusé"> Oui, refusé</label>
+                <label class="radio-option"><input type="radio" name="visa" value="Non"> Non</label>
+              </div>
+            </div>
+
+            <div class="form-group full">
+              <label for="blocage">Quel est ton plus grand blocage en ce moment ?</label>
+              <textarea id="blocage" placeholder="Ex: Je ne sais pas si mon dossier est complet, les délais changent tout le temps, je n'arrive pas à faire venir ma famille..."></textarea>
+            </div>
+
+            <div class="form-group full">
+              <label>
+                <input type="checkbox" required style="width:auto;margin-right:8px;">
+                J'accepte que mes données soient utilisées anonymement pour améliorer MonCSQ
+              </label>
+            </div>
+
+          </div>
+
+          <div class="form-submit">
+            <button type="submit" class="btn-submit">Rejoindre la communauté →</button>
+            <p class="form-note">🔒 Données anonymisées · Aucun spam · Tu peux te désinscrire à tout moment</p>
+          </div>
+        </form>
+      </div>
+
+      <div class="success-msg" id="success-msg">
+        <div class="big-check">🎉</div>
+        <h3>Bienvenue dans la communauté !</h3>
+        <p>Tu es parmi les premiers à rejoindre MonCSQ. On te contactera dès que la plateforme sera prête — tu seras le premier à y accéder.</p>
+        <p style="margin-top:1rem;font-weight:500;color:var(--bleu);">En attendant, partage MonCSQ avec tes contacts dans le même parcours. 👇</p>
+        <div style="margin-top:1.25rem;display:flex;gap:0.75rem;justify-content:center;flex-wrap:wrap">
+          <button onclick="partager('whatsapp')" style="background:#25D366;color:#fff;padding:0.7rem 1.5rem;border:none;border-radius:8px;cursor:pointer;font-size:0.9rem;font-family:'DM Sans',sans-serif;">Partager sur WhatsApp</button>
+          <button onclick="partager('copier')" style="background:var(--bleu);color:#fff;padding:0.7rem 1.5rem;border:none;border-radius:8px;cursor:pointer;font-size:0.9rem;font-family:'DM Sans',sans-serif;">Copier le lien</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <strong>MonCSQ</strong> — Fait avec ❤️ par un immigrant au Québec · 2025<br>
+  <span style="font-size:0.75rem;margin-top:0.5rem;display:block;">Ce site est en phase de validation. Les informations fournies sont à titre indicatif uniquement et ne remplacent pas un conseil juridique professionnel.</span>
+</footer>
+
+<script>
+function handleSubmit(e) {
+  e.preventDefault();
+
+  const prenom = document.getElementById('prenom').value;
+  const email = document.getElementById('email').value;
+  const programme = document.querySelector('input[name="programme"]:checked');
+  const dateDepot = document.getElementById('date-depot').value;
+  const etape = document.getElementById('etape').value;
+  const ville = document.getElementById('ville').value;
+  const pays = document.getElementById('pays').value;
+  const visa = document.querySelector('input[name="visa"]:checked');
+  const blocage = document.getElementById('blocage').value;
+
+  // Simule l'envoi — à brancher sur un vrai backend (Supabase, Airtable, etc.)
+  const data = {
+    prenom, email,
+    programme: programme ? programme.value : '',
+    dateDepot, etape, ville, pays,
+    visa: visa ? visa.value : '',
+    blocage,
+    timestamp: new Date().toISOString()
+  };
+
+  console.log('Données collectées:', data);
+
+  // Afficher le message de succès
+  document.getElementById('form-content').style.display = 'none';
+  document.getElementById('success-msg').style.display = 'block';
+
+  // Scroll vers le succès
+  document.getElementById('success-msg').scrollIntoView({ behavior: 'smooth', block: 'center' });
+}
+
+function partager(mode) {
+  const url = window.location.href;
+  const msg = encodeURIComponent("Je viens de rejoindre MonCSQ — une plateforme qui aide les immigrants au Québec à suivre leur parcours CSQ clairement. Rejoins-moi : " + url);
+
+  if (mode === 'whatsapp') {
+    window.open('https://wa.me/?text=' + msg, '_blank');
+  } else {
+    navigator.clipboard.writeText(url).then(() => {
+      alert('Lien copié !');
+    });
+  }
+}
+
+// Animation d'apparition au scroll
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.style.opacity = '1';
+      entry.target.style.transform = 'translateY(0)';
+    }
+  });
+}, { threshold: 0.1 });
+
+document.querySelectorAll('.pain-card, .why-item, .quote-card').forEach(el => {
+  el.style.opacity = '0';
+  el.style.transform = 'translateY(20px)';
+  el.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
+  observer.observe(el);
+});
+</script>
+</body>
+</html>
